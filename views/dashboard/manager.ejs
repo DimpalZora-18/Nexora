@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manager Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d1117; --card: #161b22; --border: #1e2d3d;
+      --blue: #7dd3fc; --blue-d: #0ea5e9;
+      --green: #34d399; --red: #f87171;
+      --yellow: #fbbf24; --purple: #a78bfa;
+      --text: #e2e8f0; --muted: #64748b; --input-bg: #0d1117;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); font-family: 'Inter', sans-serif; color: var(--text); min-height: 100vh; display: flex; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 230px; background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      padding: 24px 0; position: fixed; height: 100vh; z-index: 10;
+    }
+    .sidebar-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 20px 24px; border-bottom: 1px solid var(--border);
+    }
+    .brand-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; color: var(--bg); font-size: 16px;
+    }
+    .brand-name { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: var(--text); }
+    .badge-role {
+      font-size: 10px; background: rgba(251,191,36,0.15); color: var(--yellow);
+      border: 1px solid rgba(251,191,36,0.3); border-radius: 20px;
+      padding: 2px 8px; margin-left: auto;
+    }
+    .sidebar-nav { flex: 1; padding: 16px 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); padding: 10px 12px 6px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; color: var(--muted);
+      text-decoration: none; font-size: 14px; transition: background 0.2s, color 0.2s;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-item.active { background: rgba(245,158,11,0.1); color: var(--yellow); }
+    .nav-item i { font-size: 16px; width: 20px; }
+    .sidebar-footer { padding: 14px 10px; border-top: 1px solid var(--border); }
+    .user-info {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.03);
+    }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800;
+      color: var(--bg); flex-shrink: 0;
+    }
+    .user-name { font-size: 13px; font-weight: 500; color: var(--text); }
+    .user-role { font-size: 11px; color: var(--yellow); }
+    .logout-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; margin-top: 6px; border-radius: 10px;
+      color: var(--muted); text-decoration: none; font-size: 14px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .logout-btn:hover { background: rgba(248,113,113,0.08); color: var(--red); }
+
+    /* MAIN */
+    .main { margin-left: 230px; flex: 1; padding: 30px; overflow-y: auto; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+    .topbar h1 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); }
+    .topbar p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    /* ALERTS */
+    .alert {
+      padding: 12px 16px; border-radius: 10px; font-size: 13px;
+      margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+    }
+    .alert.error   { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); color: var(--red); }
+    .alert.success { background: rgba(52,211,153,0.08);  border: 1px solid rgba(52,211,153,0.25);  color: var(--green); }
+
+    /* STATS */
+    .stats-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+      display: flex; align-items: center; gap: 14px;
+      animation: fadeUp 0.4s ease both;
+    }
+    .stat-card:nth-child(1){animation-delay:0.1s}
+    .stat-card:nth-child(2){animation-delay:0.2s}
+    .stat-card:nth-child(3){animation-delay:0.3s}
+    .stat-card:nth-child(4){animation-delay:0.4s}
+
+    @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+    .stat-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .stat-icon.blue   { background: rgba(14,165,233,0.12);  color: var(--blue); }
+    .stat-icon.yellow { background: rgba(251,191,36,0.12);   color: var(--yellow); }
+    .stat-icon.purple { background: rgba(167,139,250,0.12);  color: var(--purple); }
+    .stat-icon.green  { background: rgba(52,211,153,0.12);   color: var(--green); }
+    .stat-value { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--text); }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* FILTER BAR */
+    .filter-bar {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 7px 16px; border-radius: 20px; font-size: 13px;
+      border: 1px solid var(--border); background: transparent;
+      color: var(--muted); cursor: pointer; transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .filter-btn:hover  { border-color: var(--yellow); color: var(--yellow); }
+    .filter-btn.active { background: rgba(245,158,11,0.1); border-color: var(--yellow); color: var(--yellow); }
+
+    /* COMPLAINT CARDS */
+    .complaints-grid { display: flex; flex-direction: column; gap: 14px; }
+
+    .complaint-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+      transition: border-color 0.2s;
+      animation: fadeUp 0.4s ease both;
+    }
+    .complaint-card:hover { border-color: rgba(245,158,11,0.3); }
+
+    /* card header */
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .card-left {}
+    .complaint-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .complaint-meta  { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .cat-badge { font-size: 11px; padding: 2px 10px; border-radius: 20px; background: rgba(167,139,250,0.1); color: var(--purple); }
+    .user-badge { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+    .date-badge { font-size: 11px; color: var(--muted); }
+
+    /* status badge */
+    .status-badge { font-size: 11px; padding: 3px 12px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+    .status-badge.Pending     { background: rgba(251,191,36,0.12); color: var(--yellow); }
+    .status-badge.In-Progress { background: rgba(14,165,233,0.12);  color: var(--blue); }
+    .status-badge.Resolved    { background: rgba(52,211,153,0.12);  color: var(--green); }
+
+    /* description */
+    .complaint-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+
+    /* reply box */
+    .reply-box {
+      background: rgba(14,165,233,0.05); border: 1px solid rgba(14,165,233,0.15);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .reply-box-title { font-size: 11px; color: var(--blue); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .reply-box-text  { font-size: 13px; color: var(--text); line-height: 1.5; }
+    .reply-box-meta  { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    /* actions */
+    .card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 14px; }
+
+    /* status form */
+    .status-form { display: flex; align-items: center; gap: 8px; }
+    .status-select {
+      padding: 6px 10px; background: var(--input-bg);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-family: 'Inter', sans-serif;
+      font-size: 13px; outline: none; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .status-select:focus { border-color: var(--yellow); }
+
+    .btn-sm {
+      padding: 6px 14px; border-radius: 8px; font-size: 12px;
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      border: none; cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-yellow { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0d1117; }
+    .btn-yellow:hover { opacity: 0.9; box-shadow: 0 4px 14px rgba(245,158,11,0.3); }
+    .btn-blue   { background: linear-gradient(135deg, #0ea5e9, #7dd3fc); color: #0d1117; }
+    .btn-blue:hover { opacity: 0.9; box-shadow: 0 4px 14px rgba(14,165,233,0.3); }
+    .btn-red    { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+    .btn-red:hover { background: rgba(248,113,113,0.2); }
+
+    /* reply form */
+    .reply-form { width: 100%; margin-top: 10px; display: none; }
+    .reply-form.open { display: flex; gap: 8px; align-items: flex-end; }
+    .reply-input {
+      flex: 1; padding: 8px 12px;
+      background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 13px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .reply-input:focus { border-color: var(--blue-d); }
+
+    /* empty */
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--muted); }
+    .empty-state i { font-size: 48px; margin-bottom: 14px; display: block; opacity: 0.2; }
+    .empty-state p { font-size: 14px; }
+
+    @media(max-width:900px) { .stats-row { grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:768px) { .sidebar { display: none; } .main { margin-left: 0; padding: 20px; } }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="bi bi-layers-fill"></i></div>
+    <span class="brand-name">Nexora</span>
+    <span class="badge-role">Manager</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Main</div>
+    <a class="nav-item active" href="/dashboard/manager">
+      <i class="bi bi-grid-fill"></i> Dashboard
+    </a>
+    <div class="nav-label">Complaints</div>
+    <a class="nav-item" href="#" onclick="filterComplaints('all')">
+      <i class="bi bi-list-ul"></i> All Complaints
+    </a>
+    <a class="nav-item" href="#" onclick="filterComplaints('Pending')">
+      <i class="bi bi-hourglass-split"></i> Pending
+    </a>
+    <a class="nav-item" href="#" onclick="filterComplaints('In Progress')">
+      <i class="bi bi-arrow-repeat"></i> In Progress
+    </a>
+    <a class="nav-item" href="#" onclick="filterComplaints('Resolved')">
+      <i class="bi bi-check-circle-fill"></i> Resolved
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="avatar"><%= user.firstName.charAt(0).toUpperCase() %></div>
+      <div>
+        <div class="user-name"><%= user.firstName %></div>
+        <div class="user-role">Manager</div>
+      </div>
+    </div>
+    <a href="/logout" class="logout-btn">
+      <i class="bi bi-box-arrow-left"></i> Logout
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="topbar">
+    <div>
+      <h1>Complaints Manager 📋</h1>
+      <p>View, reply and manage all user complaints.</p>
+    </div>
+  </div>
+
+  <!-- ALERTS -->
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert error"><i class="bi bi-exclamation-circle-fill"></i> <%= error %></div>
+  <% } %>
+  <% if (typeof success !== 'undefined' && success) { %>
+    <div class="alert success"><i class="bi bi-check-circle-fill"></i> <%= success %></div>
+  <% } %>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon blue"><i class="bi bi-chat-left-text-fill"></i></div>
+      <div><div class="stat-value"><%= total %></div><div class="stat-label">Total</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon yellow"><i class="bi bi-hourglass-split"></i></div>
+      <div><div class="stat-value"><%= pending %></div><div class="stat-label">Pending</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon purple"><i class="bi bi-arrow-repeat"></i></div>
+      <div><div class="stat-value"><%= inProgress %></div><div class="stat-label">In Progress</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><i class="bi bi-check-circle-fill"></i></div>
+      <div><div class="stat-value"><%= resolved %></div><div class="stat-label">Resolved</div></div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterComplaints('all', this)">All (<%= total %>)</button>
+    <button class="filter-btn" onclick="filterComplaints('Pending', this)">Pending (<%= pending %>)</button>
+    <button class="filter-btn" onclick="filterComplaints('In Progress', this)">In Progress (<%= inProgress %>)</button>
+    <button class="filter-btn" onclick="filterComplaints('Resolved', this)">Resolved (<%= resolved %>)</button>
+  </div>
+
+  <!-- COMPLAINTS LIST -->
+  <div class="complaints-grid" id="complaintsList">
+
+    <% if (complaints.length === 0) { %>
+      <div class="empty-state">
+        <i class="bi bi-chat-left-text"></i>
+        <p>No complaints submitted yet.</p>
+      </div>
+    <% } else { %>
+
+      <% complaints.forEach((complaint, index) => { %>
+        <div class="complaint-card" data-status="<%= complaint.status %>"
+             style="animation-delay: <%= index * 0.05 %>s">
+
+          <!-- CARD HEADER -->
+          <div class="card-header">
+            <div class="card-left">
+              <div class="complaint-title"><%= complaint.title %></div>
+              <div class="complaint-meta">
+                <span class="cat-badge"><%= complaint.category %></span>
+                <span class="user-badge"><i class="bi bi-person"></i> <%= complaint.userName %></span>
+                <span class="date-badge"><%= complaint.createdAt.toDateString() %></span>
+              </div>
+            </div>
+            <span class="status-badge <%= complaint.status.replace(' ','-') %>">
+              <%= complaint.status %>
+            </span>
+          </div>
+
+          <!-- DESCRIPTION -->
+          <div class="complaint-desc"><%= complaint.description %></div>
+
+          <!-- EXISTING REPLY -->
+          <% if (complaint.reply && complaint.reply.text) { %>
+            <div class="reply-box">
+              <div class="reply-box-title"><i class="bi bi-reply-fill"></i> Manager Reply</div>
+              <div class="reply-box-text"><%= complaint.reply.text %></div>
+              <div class="reply-box-meta">
+                Replied by <b><%= complaint.reply.repliedBy %></b>
+                on <%= complaint.reply.repliedAt ? complaint.reply.repliedAt.toDateString() : '' %>
+              </div>
+            </div>
+          <% } %>
+
+          <!-- ACTIONS -->
+          <div class="card-actions">
+
+            <!-- STATUS UPDATE -->
+            <form action="/dashboard/manager/complaint/<%= complaint._id %>/status" method="POST" class="status-form">
+              <select name="status" class="status-select">
+                <option value="Pending"     <%= complaint.status === 'Pending'     ? 'selected' : '' %>>Pending</option>
+                <option value="In Progress" <%= complaint.status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
+                <option value="Resolved"    <%= complaint.status === 'Resolved'    ? 'selected' : '' %>>Resolved</option>
+              </select>
+              <button type="submit" class="btn-sm btn-yellow">
+                <i class="bi bi-arrow-clockwise"></i> Update
+              </button>
+            </form>
+
+            <!-- REPLY BUTTON -->
+            <button class="btn-sm btn-blue" onclick="toggleReply('<%= complaint._id %>')">
+              <i class="bi bi-reply-fill"></i>
+              <%= complaint.reply && complaint.reply.text ? 'Edit Reply' : 'Reply' %>
+            </button>
+
+            <!-- DELETE BUTTON -->
+            <a href="/dashboard/manager/complaint/<%= complaint._id %>/delete"
+               class="btn-sm btn-red"
+               onclick="return confirm('Delete this complaint permanently?')"
+               style="text-decoration:none; margin-left:auto">
+              <i class="bi bi-trash"></i> Delete
+            </a>
+
+          </div>
+
+          <!-- REPLY FORM -->
+          <form action="/dashboard/manager/complaint/<%= complaint._id %>/reply"
+                method="POST"
+                class="reply-form"
+                id="replyForm-<%= complaint._id %>">
+            <input type="text" name="reply" class="reply-input"
+                   placeholder="Type your reply..."
+                   value="<%= complaint.reply && complaint.reply.text ? complaint.reply.text : '' %>"
+                   required />
+            <button type="submit" class="btn-sm btn-blue">
+              <i class="bi bi-send-fill"></i> Send
+            </button>
+          </form>
+
+        </div>
+      <% }) %>
+
+    <% } %>
+  </div>
+
+</main>
+
+<script>
+  // Toggle reply form
+  function toggleReply(id) {
+    const form = document.getElementById('replyForm-' + id);
+    form.classList.toggle('open');
+    if (form.classList.contains('open')) {
+      form.querySelector('input').focus();
+    }
+  }
+
+  // Filter complaints by status
+  function filterComplaints(status, btn) {
+    // update active button
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    // show/hide cards
+    document.querySelectorAll('.complaint-card').forEach(card => {
+      if (status === 'all' || card.dataset.status === status) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Auto show success/error from query params
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('success')) {
+    document.querySelector('.main').insertAdjacentHTML('afterbegin',
+      `<div class="alert success"><i class="bi bi-check-circle-fill"></i> ${params.get('success')}</div>`
+    );
+  }
+  if (params.get('error')) {
+    document.querySelector('.main').insertAdjacentHTML('afterbegin',
+      `<div class="alert error"><i class="bi bi-exclamation-circle-fill"></i> ${params.get('error')}</div>`
+    );
+  }
+</script>
+
+</body>
+</html>

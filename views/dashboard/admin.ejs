@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:      #0d1117;
+      --card:    #161b22;
+      --border:  #1e2d3d;
+      --blue:    #7dd3fc;
+      --blue-d:  #0ea5e9;
+      --red:     #f87171;
+      --green:   #34d399;
+      --yellow:  #fbbf24;
+      --text:    #e2e8f0;
+      --muted:   #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 0;
+      position: fixed;
+      height: 100vh;
+      z-index: 10;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 24px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--bg); font-size: 18px;
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px; font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge-role {
+      font-size: 10px;
+      background: rgba(248,113,113,0.15);
+      color: var(--red);
+      border: 1px solid rgba(248,113,113,0.3);
+      border-radius: 20px;
+      padding: 2px 8px;
+      margin-left: auto;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 20px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      padding: 10px 12px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-item.active { background: rgba(14,165,233,0.1); color: var(--blue); }
+    .nav-item i { font-size: 16px; width: 20px; }
+
+    .sidebar-footer {
+      padding: 16px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #fb923c);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px; font-weight: 800;
+      color: white; flex-shrink: 0;
+    }
+
+    .user-name { font-size: 13px; font-weight: 500; color: var(--text); }
+    .user-role { font-size: 11px; color: var(--red); }
+
+    .logout-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; margin-top: 6px;
+      border-radius: 10px; color: var(--muted);
+      text-decoration: none; font-size: 14px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .logout-btn:hover { background: rgba(248,113,113,0.08); color: var(--red); }
+
+    /* MAIN */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .topbar h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 24px; font-weight: 800;
+      color: var(--text);
+    }
+
+    .topbar p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+    .topbar-right {
+      display: flex; align-items: center; gap: 12px;
+    }
+
+    .icon-btn {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 16px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .icon-btn:hover { border-color: var(--blue-d); color: var(--blue); }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .stat-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .stat-icon.blue   { background: rgba(14,165,233,0.12);  color: var(--blue); }
+    .stat-icon.red    { background: rgba(248,113,113,0.12); color: var(--red); }
+    .stat-icon.green  { background: rgba(52,211,153,0.12);  color: var(--green); }
+    .stat-icon.yellow { background: rgba(251,191,36,0.12);  color: var(--yellow); }
+
+    .stat-badge {
+      font-size: 11px; padding: 3px 8px;
+      border-radius: 20px; font-weight: 500;
+    }
+    .stat-badge.up   { background: rgba(52,211,153,0.12); color: var(--green); }
+    .stat-badge.down { background: rgba(248,113,113,0.12); color: var(--red); }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px; font-weight: 800;
+      color: var(--text); margin-bottom: 4px;
+    }
+
+    .stat-label { font-size: 13px; color: var(--muted); }
+
+    /* BOTTOM GRID */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      animation: fadeUp 0.5s ease 0.5s both;
+    }
+
+    .panel-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px; font-weight: 700;
+      color: var(--text); margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .panel-title span {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px; font-weight: 400;
+      color: var(--blue); cursor: pointer;
+    }
+
+    /* USER TABLE */
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--muted);
+      padding: 0 12px 12px; text-align: left;
+    }
+    td {
+      padding: 12px; font-size: 13px; color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+
+    .td-name { display: flex; align-items: center; gap: 10px; }
+
+    .mini-avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: white; flex-shrink: 0;
+    }
+
+    .role-tag {
+      font-size: 11px; padding: 2px 8px;
+      border-radius: 20px; font-weight: 500;
+    }
+    .role-tag.admin   { background: rgba(248,113,113,0.12); color: var(--red); }
+    .role-tag.manager { background: rgba(251,191,36,0.12);  color: var(--yellow); }
+    .role-tag.user    { background: rgba(14,165,233,0.12);  color: var(--blue); }
+
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      display: inline-block; margin-right: 6px;
+    }
+    .status-dot.online  { background: var(--green); }
+    .status-dot.offline { background: var(--muted); }
+
+    /* ACTIVITY */
+    .activity-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .activity-item {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+
+    .act-icon {
+      width: 32px; height: 32px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+
+    .act-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+    .act-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon"><i class="bi bi-layers-fill"></i></div>
+    <span class="brand-name">Nexora</span>
+    <span class="badge-role">Admin</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-label">Main</div>
+    <a class="nav-item active" href="/dashboard/admin">
+      <i class="bi bi-grid-fill"></i> Dashboard
+    </a>
+    <a class="nav-item" href="#">
+      <i class="bi bi-people-fill"></i> Users
+    </a>
+    <a class="nav-item" href="#">
+      <i class="bi bi-shield-check"></i> Roles
+    </a>
+
+    <div class="nav-label">Management</div>
+    <a class="nav-item" href="#">
+      <i class="bi bi-bar-chart-fill"></i> Analytics
+    </a>
+    <a class="nav-item" href="#">
+      <i class="bi bi-gear-fill"></i> Settings
+    </a>
+    <a class="nav-item" href="#">
+      <i class="bi bi-bell-fill"></i> Notifications
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="avatar"><%= user.firstName.charAt(0).toUpperCase() %></div>
+      <div>
+        <div class="user-name"><%= user.firstName %></div>
+        <div class="user-role">Administrator</div>
+      </div>
+    </div>
+    <a href="/logout" class="logout-btn">
+      <i class="bi bi-box-arrow-left"></i> Logout
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h1>Welcome back, <%= user.firstName %>! 👋</h1>
+      <p>Here's what's happening in your system today.</p>
+    </div>
+    <div class="topbar-right">
+      <div class="icon-btn"><i class="bi bi-bell"></i></div>
+      <div class="icon-btn"><i class="bi bi-gear"></i></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-icon blue"><i class="bi bi-people-fill"></i></div>
+        <span class="stat-badge up">↑ 12%</span>
+      </div>
+      <div class="stat-value">1,284</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-icon green"><i class="bi bi-activity"></i></div>
+        <span class="stat-badge up">↑ 8%</span>
+      </div>
+      <div class="stat-value">842</div>
+      <div class="stat-label">Active Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-icon yellow"><i class="bi bi-shield-fill"></i></div>
+        <span class="stat-badge up">↑ 3%</span>
+      </div>
+      <div class="stat-value">24</div>
+      <div class="stat-label">Managers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-icon red"><i class="bi bi-exclamation-triangle-fill"></i></div>
+        <span class="stat-badge down">↓ 2%</span>
+      </div>
+      <div class="stat-value">3</div>
+      <div class="stat-label">Issues</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-grid">
+
+    <!-- USER TABLE -->
+    <div class="panel">
+      <div class="panel-title">
+        Recent Users <span>View all →</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="td-name"><div class="mini-avatar" style="background:#0ea5e9">J</div> John Doe</div></td>
+            <td><span class="role-tag admin">Admin</span></td>
+            <td><span class="status-dot online"></span>Online</td>
+          </tr>
+          <tr>
+            <td><div class="td-name"><div class="mini-avatar" style="background:#f59e0b">S</div> Sara Lee</div></td>
+            <td><span class="role-tag manager">Manager</span></td>
+            <td><span class="status-dot online"></span>Online</td>
+          </tr>
+          <tr>
+            <td><div class="td-name"><div class="mini-avatar" style="background:#8b5cf6">M</div> Mike Ray</div></td>
+            <td><span class="role-tag user">User</span></td>
+            <td><span class="status-dot offline"></span>Offline</td>
+          </tr>
+          <tr>
+            <td><div class="td-name"><div class="mini-avatar" style="background:#ec4899">A</div> Amy Chen</div></td>
+            <td><span class="role-tag user">User</span></td>
+            <td><span class="status-dot online"></span>Online</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ACTIVITY -->
+    <div class="panel">
+      <div class="panel-title">Recent Activity</div>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="act-icon" style="background:rgba(52,211,153,0.12);color:#34d399"><i class="bi bi-person-check-fill"></i></div>
+          <div>
+            <div class="act-text">New user <b>Sara Lee</b> registered</div>
+            <div class="act-time">2 minutes ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon" style="background:rgba(251,191,36,0.12);color:#fbbf24"><i class="bi bi-shield-fill-check"></i></div>
+          <div>
+            <div class="act-text">Role updated to <b>Manager</b></div>
+            <div class="act-time">15 minutes ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon" style="background:rgba(248,113,113,0.12);color:#f87171"><i class="bi bi-person-x-fill"></i></div>
+          <div>
+            <div class="act-text">User <b>Mike Ray</b> was suspended</div>
+            <div class="act-time">1 hour ago</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="act-icon" style="background:rgba(14,165,233,0.12);color:#7dd3fc"><i class="bi bi-box-arrow-in-right"></i></div>
+          <div>
+            <div class="act-text"><b>Amy Chen</b> logged in</div>
+            <div class="act-time">2 hours ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+</body>
+</html>
