@@ -16,7 +16,46 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg); font-family: 'Inter', sans-serif; color: var(--text); min-height: 100vh; display: flex; }
 
-    /* SIDEBAR */
+    /* ── MOBILE TOP NAV ───────────────────────────── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 56px;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 99;
+    }
+    .mobile-brand { display: flex; align-items: center; gap: 8px; }
+    .mobile-brand .brand-icon {
+      width: 30px; height: 30px;
+      background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
+      border-radius: 8px; display: flex; align-items: center;
+      justify-content: center; color: var(--bg); font-size: 14px;
+    }
+    .mobile-brand .brand-name {
+      font-family: 'Syne', sans-serif; font-size: 16px;
+      font-weight: 800; color: var(--text);
+    }
+    .mobile-brand .badge-role {
+      font-size: 10px; background: rgba(14,165,233,0.15); color: var(--blue);
+      border: 1px solid rgba(14,165,233,0.3); border-radius: 20px; padding: 2px 8px;
+    }
+    .mobile-logout {
+      display: flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 8px;
+      background: rgba(248,113,113,0.08);
+      border: 1px solid rgba(248,113,113,0.2);
+      color: var(--red); text-decoration: none;
+      font-size: 13px; font-weight: 500;
+      transition: background 0.2s;
+    }
+    .mobile-logout:hover { background: rgba(248,113,113,0.15); }
+
+    /* ── SIDEBAR ──────────────────────────────────── */
     .sidebar {
       width: 230px; background: var(--card);
       border-right: 1px solid var(--border);
@@ -44,8 +83,7 @@
     .nav-item {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 12px; border-radius: 10px; color: var(--muted);
-      text-decoration: none; font-size: 14px; transition: background 0.2s, color 0.2s;
-      cursor: pointer;
+      text-decoration: none; font-size: 14px; transition: background 0.2s, color 0.2s; cursor: pointer;
     }
     .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
     .nav-item.active { background: rgba(14,165,233,0.1); color: var(--blue); }
@@ -72,16 +110,15 @@
     }
     .logout-btn:hover { background: rgba(248,113,113,0.08); color: var(--red); }
 
-    /* MAIN */
+    /* ── MAIN ─────────────────────────────────────── */
     .main { margin-left: 230px; flex: 1; padding: 30px; overflow-y: auto; max-width: 860px; }
-
     .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
     .topbar h1 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); }
     .topbar p { color: var(--muted); font-size: 13px; margin-top: 2px; }
 
     @keyframes fadeUp { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
 
-    /* ALERTS */
+    /* ── ALERTS ───────────────────────────────────── */
     .alert {
       padding: 12px 16px; border-radius: 10px; font-size: 13px;
       margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
@@ -90,7 +127,7 @@
     .alert.error   { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.25); color: var(--red); }
     .alert.success { background: rgba(52,211,153,0.08);  border: 1px solid rgba(52,211,153,0.25);  color: var(--green); }
 
-    /* STATS */
+    /* ── STATS ────────────────────────────────────── */
     .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 24px; }
     .stat-card {
       background: var(--card); border: 1px solid var(--border);
@@ -108,7 +145,7 @@
     .stat-value { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; color: var(--text); }
     .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-    /* PANEL */
+    /* ── PANEL ────────────────────────────────────── */
     .panel {
       background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 24px; margin-bottom: 20px;
@@ -116,7 +153,6 @@
     }
     .panel:nth-of-type(1){ animation-delay: 0.2s; }
     .panel:nth-of-type(2){ animation-delay: 0.3s; }
-
     .panel-title {
       font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700;
       color: var(--text); margin-bottom: 20px; padding-bottom: 14px;
@@ -124,12 +160,9 @@
       display: flex; align-items: center; gap: 8px;
     }
     .panel-title i { color: var(--blue); }
-    .panel-title .count {
-      margin-left: auto; font-family: 'Inter', sans-serif;
-      font-size: 12px; font-weight: 400; color: var(--muted);
-    }
+    .panel-title .count { margin-left: auto; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 400; color: var(--muted); }
 
-    /* FORM */
+    /* ── FORM ─────────────────────────────────────── */
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-group { margin-bottom: 16px; }
     label {
@@ -154,7 +187,6 @@
     .form-control::placeholder { color: #334155; }
     .form-control:focus { border-color: var(--blue-d); box-shadow: 0 0 0 3px rgba(14,165,233,0.1); }
     textarea.form-control { padding: 10px 12px; resize: vertical; min-height: 100px; }
-
     .btn-submit {
       padding: 11px 28px;
       background: linear-gradient(135deg, #0ea5e9, #7dd3fc);
@@ -166,44 +198,23 @@
     .btn-submit:hover { opacity: 0.9; box-shadow: 0 6px 20px rgba(14,165,233,0.3); }
     .btn-submit:active { transform: scale(0.98); }
 
-    /* COMPLAINT LIST */
+    /* ── COMPLAINT LIST ───────────────────────────── */
     .complaint-list { display: flex; flex-direction: column; gap: 12px; }
-
     .complaint-item {
       background: rgba(255,255,255,0.02); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px 18px;
-      transition: border-color 0.2s;
+      border-radius: 12px; padding: 16px 18px; transition: border-color 0.2s;
     }
     .complaint-item:hover { border-color: rgba(14,165,233,0.25); }
-
-    .complaint-top {
-      display: flex; align-items: center;
-      justify-content: space-between; gap: 10px; margin-bottom: 8px;
-    }
+    .complaint-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
     .complaint-title { font-size: 14px; font-weight: 500; color: var(--text); }
-
-    .complaint-tags { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-
-    .tag-cat {
-      font-size: 11px; padding: 2px 10px; border-radius: 20px;
-      background: rgba(14,165,233,0.1); color: var(--blue);
-    }
-
+    .complaint-cat { font-size: 11px; padding: 2px 10px; border-radius: 20px; background: rgba(14,165,233,0.1); color: var(--blue); flex-shrink: 0; }
+    .complaint-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+    .complaint-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .complaint-date { font-size: 11px; color: var(--muted); }
     .status-badge { font-size: 11px; padding: 3px 10px; border-radius: 20px; font-weight: 500; }
-    .status-Pending     { background: rgba(251,191,36,0.12); color: var(--yellow); }
-    .status-In-Progress { background: rgba(14,165,233,0.12); color: var(--blue); }
-    .status-Resolved    { background: rgba(52,211,153,0.12);  color: var(--green); }
-
-    .complaint-desc {
-      font-size: 13px; color: var(--muted); line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .complaint-footer {
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .complaint-date { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 5px; }
-
+    .status-badge.Pending     { background: rgba(251,191,36,0.12); color: var(--yellow); }
+    .status-badge.In-Progress { background: rgba(14,165,233,0.12);  color: var(--blue); }
+    .status-badge.Resolved    { background: rgba(52,211,153,0.12);  color: var(--green); }
     .delete-btn {
       font-size: 12px; color: var(--muted); text-decoration: none;
       padding: 4px 12px; border-radius: 8px; border: 1px solid var(--border);
@@ -212,29 +223,56 @@
     }
     .delete-btn:hover { background: rgba(248,113,113,0.08); color: var(--red); border-color: rgba(248,113,113,0.3); }
 
-    /* EMPTY STATE */
+    /* Manager reply box */
+    .reply-box {
+      background: rgba(52,211,153,0.06);
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;
+    }
+    .reply-box-label {
+      font-size: 11px; color: #34d399;
+      text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+    }
+    .reply-box-text { font-size: 13px; color: var(--text); line-height: 1.5; }
+    .reply-box-meta { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    /* ── EMPTY STATE ──────────────────────────────── */
     .empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
     .empty-state i { font-size: 44px; margin-bottom: 14px; display: block; opacity: 0.25; }
     .empty-state p { font-size: 14px; line-height: 1.6; }
 
+    /* ── RESPONSIVE ───────────────────────────────── */
     @media(max-width:768px) {
-      .sidebar { display: none; }
-      .main { margin-left: 0; padding: 20px; max-width: 100%; }
-      .form-row { grid-template-columns: 1fr; }
-      .stats-row { grid-template-columns: 1fr 1fr; }
+      .mobile-nav { display: flex; }   /* ← show on mobile */
+      .sidebar    { display: none; }   /* ← hide on mobile */
+      .main { margin-left: 0; padding: 20px; padding-top: 72px; max-width: 100%; }
+      .form-row   { grid-template-columns: 1fr; }
+      .stats-row  { grid-template-columns: 1fr 1fr; }
+      .complaint-top { flex-wrap: wrap; }
     }
   </style>
 </head>
 <body>
 
-<!-- SIDEBAR -->
+<!-- ── MOBILE TOP NAV ── -->
+<div class="mobile-nav">
+  <div class="mobile-brand">
+    <div class="brand-icon"><i class="bi bi-layers-fill"></i></div>
+    <span class="brand-name">Nexora</span>
+    <span class="badge-role">User</span>
+  </div>
+  <a href="/logout" class="mobile-logout">
+    <i class="bi bi-box-arrow-left"></i> Logout
+  </a>
+</div>
+
+<!-- ── SIDEBAR ── -->
 <aside class="sidebar">
   <div class="sidebar-brand">
     <div class="brand-icon"><i class="bi bi-layers-fill"></i></div>
     <span class="brand-name">Nexora</span>
     <span class="badge-role">User</span>
   </div>
-
   <nav class="sidebar-nav">
     <div class="nav-label">Menu</div>
     <a class="nav-item active" href="/dashboard/user">
@@ -249,7 +287,6 @@
       <i class="bi bi-list-ul"></i> My Complaints
     </a>
   </nav>
-
   <div class="sidebar-footer">
     <div class="user-info">
       <div class="avatar"><%= user.firstName.charAt(0).toUpperCase() %></div>
@@ -264,10 +301,9 @@
   </div>
 </aside>
 
-<!-- MAIN CONTENT -->
+<!-- ── MAIN ── -->
 <main class="main">
 
-  <!-- TOPBAR -->
   <div class="topbar">
     <div>
       <h1>Hello, <%= user.firstName %>! 😊</h1>
@@ -277,14 +313,10 @@
 
   <!-- ALERTS -->
   <% if (typeof error !== 'undefined' && error) { %>
-    <div class="alert error">
-      <i class="bi bi-exclamation-circle-fill"></i> <%= error %>
-    </div>
+    <div class="alert error"><i class="bi bi-exclamation-circle-fill"></i> <%= error %></div>
   <% } %>
   <% if (typeof success !== 'undefined' && success) { %>
-    <div class="alert success">
-      <i class="bi bi-check-circle-fill"></i> <%= success %>
-    </div>
+    <div class="alert success"><i class="bi bi-check-circle-fill"></i> <%= success %></div>
   <% } %>
 
   <!-- STATS -->
@@ -312,18 +344,13 @@
     </div>
   </div>
 
-  <!-- ───────────────────────────────────────────── -->
-  <!-- SUBMIT COMPLAINT FORM                         -->
-  <!-- ───────────────────────────────────────────── -->
+  <!-- SUBMIT FORM -->
   <div class="panel" id="complaintForm">
     <div class="panel-title">
       <i class="bi bi-pencil-fill"></i> Submit a Complaint
     </div>
-
     <form action="/dashboard/user/complaint" method="POST">
-
       <div class="form-row">
-        <!-- Title -->
         <div class="form-group">
           <label>Complaint Title</label>
           <div class="input-wrap">
@@ -332,8 +359,6 @@
                    placeholder="Enter complaint title" required />
           </div>
         </div>
-
-        <!-- Category -->
         <div class="form-group">
           <label>Category</label>
           <div class="input-wrap">
@@ -348,25 +373,19 @@
           </div>
         </div>
       </div>
-
-      <!-- Description -->
       <div class="form-group">
         <label>Description</label>
         <textarea name="description" class="form-control"
                   placeholder="Describe your complaint in detail (minimum 10 characters)"
                   required></textarea>
       </div>
-
       <button type="submit" class="btn-submit">
         <i class="bi bi-send-fill"></i> Submit Complaint
       </button>
-
     </form>
   </div>
 
-  <!-- ───────────────────────────────────────────── -->
-  <!-- MY COMPLAINTS LIST                            -->
-  <!-- ───────────────────────────────────────────── -->
+  <!-- MY COMPLAINTS -->
   <div class="panel" id="myComplaints">
     <div class="panel-title">
       <i class="bi bi-list-ul"></i> My Complaints
@@ -374,85 +393,60 @@
     </div>
 
     <% if (complaints.length === 0) { %>
-
-      <!-- Empty State -->
       <div class="empty-state">
         <i class="bi bi-chat-left-text"></i>
         <p>You have not submitted any complaints yet.<br/>
            Use the form above to submit your first one!</p>
       </div>
-
     <% } else { %>
-
       <div class="complaint-list">
         <% complaints.forEach(complaint => { %>
           <div class="complaint-item">
 
-  <!-- TOP -->
-  <div class="complaint-top">
-    <div class="complaint-title"><%= complaint.title %></div>
-    <span class="complaint-cat"><%= complaint.category %></span>
-  </div>
+            <div class="complaint-top">
+              <div class="complaint-title"><%= complaint.title %></div>
+              <span class="complaint-cat"><%= complaint.category %></span>
+            </div>
 
-  <!-- DESCRIPTION -->
-  <div class="complaint-desc"><%= complaint.description %></div>
+            <div class="complaint-desc"><%= complaint.description %></div>
 
-  <!-- ✅ MANAGER REPLY — shows if reply exists -->
-  <% if (complaint.reply && complaint.reply.text) { %>
-    <div style="
-      background: rgba(52,211,153,0.06);
-      border: 1px solid rgba(52,211,153,0.2);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-    ">
-      <div style="
-        font-size: 11px;
-        color: #34d399;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 6px;
-      ">
-        <i class="bi bi-reply-fill"></i> Manager Reply
-      </div>
-      <div style="font-size: 13px; color: var(--text); line-height: 1.5;">
-        <%= complaint.reply.text %>
-      </div>
-      <div style="font-size: 11px; color: var(--muted); margin-top: 6px;">
-        Replied by <b><%= complaint.reply.repliedBy %></b>
-        on <%= complaint.reply.repliedAt ? complaint.reply.repliedAt.toDateString() : '' %>
-      </div>
-    </div>
-  <% } %>
+            <!-- MANAGER REPLY -->
+            <% if (complaint.reply && complaint.reply.text) { %>
+              <div class="reply-box">
+                <div class="reply-box-label">
+                  <i class="bi bi-reply-fill"></i> Manager Reply
+                </div>
+                <div class="reply-box-text"><%= complaint.reply.text %></div>
+                <div class="reply-box-meta">
+                  Replied by <b><%= complaint.reply.repliedBy %></b>
+                  on <%= complaint.reply.repliedAt ? complaint.reply.repliedAt.toDateString() : '' %>
+                </div>
+              </div>
+            <% } %>
 
-  <!-- BOTTOM -->
-  <div class="complaint-bottom">
-    <div style="display:flex;align-items:center;gap:10px">
-      <span class="status-badge <%= complaint.status.replace(' ','-') %>">
-        <%= complaint.status %>
-      </span>
-      <span class="complaint-date">
-        <%= complaint.createdAt.toDateString() %>
-      </span>
-    </div>
-    <% if (complaint.status === 'Pending') { %>
-      <a href="/dashboard/user/complaint/delete/<%= complaint._id %>"
-         class="delete-btn"
-         onclick="return confirm('Delete this complaint?')">
-        <i class="bi bi-trash"></i> Delete
-      </a>
-    <% } %>
-  </div>
+            <div class="complaint-bottom">
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="status-badge <%= complaint.status.replace(' ', '-') %>">
+                  <%= complaint.status %>
+                </span>
+                <span class="complaint-date"><%= complaint.createdAt.toDateString() %></span>
+              </div>
+              <% if (complaint.status === 'Pending') { %>
+                <a href="/dashboard/user/complaint/delete/<%= complaint._id %>"
+                   class="delete-btn"
+                   onclick="return confirm('Delete this complaint?')">
+                  <i class="bi bi-trash"></i> Delete
+                </a>
+              <% } %>
+            </div>
 
-</div>
           </div>
         <% }) %>
       </div>
-
     <% } %>
+
   </div>
 
 </main>
-
 </body>
 </html>
